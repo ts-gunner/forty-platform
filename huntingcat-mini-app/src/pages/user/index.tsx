@@ -161,6 +161,14 @@ const MyServiceComponent = () => {
         dispatch.routerModel.navigateTo({ url: ROUTERS.audit });
       },
     },
+    {
+      key: "3",
+      title: "导出数据",
+      icon: <AtIcon value="download" size="24" className="text-blue-500" />,
+      onClick: () => {
+        dispatch.routerModel.navigateTo({ url: ROUTERS.exportData });
+      },
+    },
   ];
   return (
     <View className="flex justify-center mt-4">

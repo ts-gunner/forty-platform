@@ -64,6 +64,11 @@ var (
 		},
 		{
 			Subject: ROLE_WECHAT_CRM,
+			Object:  "/ft/crm/value/export",
+			Action:  "GET",
+		},
+		{
+			Subject: ROLE_WECHAT_CRM,
 			Object:  "/ft/crm/value/detail",
 			Action:  "GET",
 		},

@@ -58,6 +58,7 @@ export default defineAppConfig({
         "privacy/index",
         "access_perm/index",
         "audit/index",
+        "export_data/index",
       ],
     },
     {

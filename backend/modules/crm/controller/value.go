@@ -2,6 +2,7 @@ package controller
 
 import (
 	"fmt"
+	"mime"
 	"net/http"
 	"strconv"
 
@@ -30,6 +31,7 @@ func (EntityRouter) InitEntityValueRouter(moduleName string, router *gin.RouterG
 	routerGroup.POST("/adminUploadCrmExcel", adminUploadCrmExcel)
 	routerGroup.GET("/getCrmValueCount", getCrmValueCount)
 	routerGroup.POST("/assign", assignEntityValue)
+	routerGroup.GET("/export", exportEntityValueExcel)
 
 }
 
@@ -288,6 +290,43 @@ func getCrmValueCount(c *gin.Context) {
 		return
 	}
 	response.Data[crmResponse.CrmValueCountVo](vo, c)
+}
+
+// @Tags CrmEntityValueController
+// @ID exportEntityValueExcel
+// @Router /crm/value/export [get]
+// @Summary 导出CRM客户数据表格
+// @Produce application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+// @Param entityId query string true "实体表id"
+// @Param userId query string false "用户id，不传则导出该实体全部数据"
+// @Success 200 {file} file
+func exportEntityValueExcel(c *gin.Context) {
+	var req request.ExportCrmEntityValueRequest
+	if err := c.ShouldBindQuery(&req); err != nil {
+		global.Logger.Error("参数校验异常:"+err.Error(), zap.Any("request", req))
+		response.Fail(http.StatusBadRequest, "参数校验异常", c)
+		return
+	}
+
+	fileBytes, fileName, err := entityValueService.ExportEntityValueExcel(req)
+	if err != nil {
+		global.Logger.Error("导出客户数据失败", zap.Error(err))
+		response.Fail(http.StatusBadRequest, fmt.Sprintf("导出客户数据失败: %v", err), c)
+		return
+	}
+
+	contentDisposition := mime.FormatMediaType("attachment", map[string]string{
+		"filename": fileName,
+	})
+	if contentDisposition == "" {
+		contentDisposition = "attachment"
+	}
+	c.Header("Content-Disposition", contentDisposition)
+	c.Data(
+		http.StatusOK,
+		"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+		fileBytes,
+	)
 }
 
 // @Tags CrmEntityValueController

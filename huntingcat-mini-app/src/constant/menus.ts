@@ -11,6 +11,7 @@ export const ROUTERS = {
   audit: "/pagesUser/audit/index",
   userProfile: "/pagesUser/user_profile/index",
   settings: "/pagesUser/settings/index",
+  exportData: "/pagesUser/export_data/index",
 
   customerDetail: "/pagesCustomer/customer_detail/index",
   createCustomer: "/pagesCustomer/create_customer/index",

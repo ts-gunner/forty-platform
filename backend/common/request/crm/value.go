@@ -60,6 +60,11 @@ type CountValueRequest struct {
 	EntityId int64 `form:"entityId,string" json:"entityId,string"`
 }
 
+type ExportCrmEntityValueRequest struct {
+	EntityId int64 `form:"entityId" json:"entityId" binding:"required"`
+	UserId   int64 `form:"userId" json:"userId"`
+}
+
 type AssignValueRequest struct {
 	EntityIds []string `json:"entityIds" binding:"required"`
 	TargetId  int64    `json:"targetId,string" binding:"required"`
