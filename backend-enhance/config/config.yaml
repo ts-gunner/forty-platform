@@ -1,0 +1,16 @@
+server:
+  port: ${FORTY_APP_PORT:=18888}
+  context-path: /ft
+
+zap:
+  level: info
+  prefix: '[forty-enhance]'
+  format: console
+  director: logs
+  encode-level: ""
+  show-line: false
+  log-in-console: true
+
+wechat:
+  app-id: ${WECHAT_APP_ID}
+  app-secret: ${WECHAT_APP_SECRET}

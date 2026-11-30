@@ -27,9 +27,9 @@ zap:
     show-line: false
     log-in-console: true
 
-wechat:
-    app-id: ${WECHAT_APP_ID}
-    app-secret: ${WECHAT_APP_SECRET}
+    wechat:
+        app-id: ${WECHAT_APP_ID}
+        app-secret: ${WECHAT_APP_SECRET}
 
 store:
     store-type: aliyun
