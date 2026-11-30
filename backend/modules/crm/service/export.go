@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -16,6 +17,7 @@ import (
 	"github.com/ts-gunner/forty-platform/common/global"
 	"github.com/ts-gunner/forty-platform/common/models"
 	request "github.com/ts-gunner/forty-platform/common/request/crm"
+	"github.com/ts-gunner/forty-platform/common/utils"
 	"github.com/xuri/excelize/v2"
 	"gorm.io/datatypes"
 )
@@ -51,7 +53,18 @@ var crmExportFileNameReplacer = strings.NewReplacer(
 
 // ExportEntityValueExcel exports non-deleted CRM values of an entity. When
 // UserId is set, only the values belonging to that user are exported.
-func (EntityValueService) ExportEntityValueExcel(req request.ExportCrmEntityValueRequest) ([]byte, string, error) {
+// ROLE_WECHAT_CRM_ADMIN can export all users' data; ROLE_WECHAT_CRM can only
+// export its own data, regardless of the UserId in the request.
+func (EntityValueService) ExportEntityValueExcel(ctx context.Context, req request.ExportCrmEntityValueRequest) ([]byte, string, error) {
+	operatorId := utils.GetLoginUserId(ctx)
+	isAdmin, err := global.Enforcer.HasGroupingPolicy(strconv.FormatInt(operatorId, 10), constant.ROLE_WECHAT_CRM_ADMIN)
+	if err != nil {
+		return nil, "", err
+	}
+	if !isAdmin {
+		req.UserId = operatorId
+	}
+
 	entityObject, err := entityMapper.GetEntityById(req.EntityId)
 	if err != nil {
 		return nil, "", err

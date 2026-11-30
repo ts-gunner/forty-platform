@@ -298,7 +298,7 @@ func getCrmValueCount(c *gin.Context) {
 // @Summary 导出CRM客户数据表格
 // @Produce application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
 // @Param entityId query string true "实体表id"
-// @Param userId query string false "用户id，不传则导出该实体全部数据"
+// @Param userId query string false "用户id，管理员不传则导出该实体全部数据，非管理员强制只导出自己的数据"
 // @Success 200 {file} file
 func exportEntityValueExcel(c *gin.Context) {
 	var req request.ExportCrmEntityValueRequest
@@ -308,7 +308,7 @@ func exportEntityValueExcel(c *gin.Context) {
 		return
 	}
 
-	fileBytes, fileName, err := entityValueService.ExportEntityValueExcel(req)
+	fileBytes, fileName, err := entityValueService.ExportEntityValueExcel(c.Request.Context(), req)
 	if err != nil {
 		global.Logger.Error("导出客户数据失败", zap.Error(err))
 		response.Fail(http.StatusBadRequest, fmt.Sprintf("导出客户数据失败: %v", err), c)
