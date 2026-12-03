@@ -14,3 +14,12 @@ zap:
 wechat:
   app-id: ${WECHAT_APP_ID}
   app-secret: ${WECHAT_APP_SECRET}
+mysql:
+  path: ${FORTY_APP_MYSQL_HOST:=127.0.0.1}
+  port: ${FORTY_APP_MYSQL_PORT:=3306}
+  db-name: ${FORTY_APP_MYSQL_DB:=forty_dev}
+  username: ${FORTY_APP_MYSQL_USER:=root}
+  password: ${FORTY_APP_MYSQL_PASSWORD:=123456}
+  max-idle-conns: 10
+  max-open-conns: 100
+  show-sql: ${FORTY_APP_SHOW_SQL:=false}

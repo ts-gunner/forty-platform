@@ -7,5 +7,5 @@ import (
 func main() {
 	app := internal.NewApp()
 	defer app.Close()
-	internal.NewRouter(app).Run(":" + app.AppConfig.Server.Port)
+	internal.RunServer(app)
 }
